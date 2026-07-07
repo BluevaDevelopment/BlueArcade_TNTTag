@@ -1,10 +1,17 @@
-file_version: 1
+#  ____  _               _                      _
+# | __ )| |_   _  ___   / \   _ __ ___ __ _  __| | ___
+# |  _ \| | | | |/ _ \ / _ \ | '__/ __/ _` |/ _` |/ _ \
+# | |_) | | |_| |  __// ___ \| | | (_| (_| | (_| |  __/
+# |____/|_|\__,_|\___/_/   \_|_|  \___\__,_|\__,_|\___|
+#
+# [!] Arcade by Blueva | https://blueva.net/store/blue-arcade [!]
+
 category:
-  id: tnt_tag
+  id: "tnt_tag"
   name: "TNT Tag"
   description:
     - "Achievements tied to TNT Tag."
-  icon: TNT
+  icon: "TNT"
   sort_order: 23
 
 achievements:
@@ -12,7 +19,7 @@ achievements:
     name: "Arena Runner"
     description:
       - "Play TNT Tag matches."
-    icon: TNT
+    icon: "TNT"
     phases:
       1:
         name: "First blast"
@@ -84,7 +91,7 @@ achievements:
     name: "Hot Potato"
     description:
       - "Pass TNT to other players."
-    icon: BLAZE_POWDER
+    icon: "BLAZE_POWDER"
     phases:
       1:
         name: "Quick hands"
@@ -156,7 +163,7 @@ achievements:
     name: "Fuse Evader"
     description:
       - "Survive rounds and escape with TNT."
-    icon: FEATHER
+    icon: "FEATHER"
     phases:
       1:
         name: "First dodge"
@@ -228,7 +235,7 @@ achievements:
     name: "Escape Artist"
     description:
       - "Drop TNT before it detonates."
-    icon: FIREWORK_ROCKET
+    icon: "FIREWORK_ROCKET"
     phases:
       1:
         name: "Close call"
@@ -300,7 +307,7 @@ achievements:
     name: "Bomb Champion"
     description:
       - "Win TNT Tag matches."
-    icon: DIAMOND
+    icon: "DIAMOND"
     phases:
       1:
         name: "First survivor"

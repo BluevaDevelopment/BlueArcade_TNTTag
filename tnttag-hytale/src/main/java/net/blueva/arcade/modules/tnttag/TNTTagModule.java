@@ -25,6 +25,10 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.component.Holder;
 
 import java.util.Map;
+import net.blueva.arcade.api.setup.ModuleSetupCommand;
+import net.blueva.arcade.api.setup.ModuleSetupMetadata;
+import net.blueva.arcade.api.setup.ModuleSetupStep;
+import java.util.List;
 
 public class TNTTagModule implements GameModule<Player, Location, World, String, ItemStack, String, Holder, Entity, EventSubscription<?>, Short> {
 
@@ -52,9 +56,8 @@ public class TNTTagModule implements GameModule<Player, Location, World, String,
         statsService = new StatsService(statsAPI, moduleInfo);
         statsService.registerStats();
 
-        moduleConfig.register("language.yml", 1);
-        moduleConfig.register("settings.yml", 1);
-        moduleConfig.register("achievements.yml", 1);
+        moduleConfig.register("settings.yml");
+        moduleConfig.register("achievements.yml");
 
         if (achievementsAPI != null) {
             achievementsAPI.registerModuleAchievements(moduleInfo.getId(), "achievements.yml");
@@ -68,8 +71,8 @@ public class TNTTagModule implements GameModule<Player, Location, World, String,
             voteMenu.registerGame(
                     moduleInfo.getId(),
                     voteItem,
-                    moduleConfig.getStringFrom("language.yml", "vote_menu.name"),
-                    moduleConfig.getStringListFrom("language.yml", "vote_menu.lore")
+                    moduleConfig.getTranslation(null, "vote_menu.name"),
+                    moduleConfig.getTranslationList(null, "vote_menu.lore")
             );
         }
     }
@@ -143,4 +146,27 @@ public class TNTTagModule implements GameModule<Player, Location, World, String,
     public TNTTagGameManager getGameManager() {
         return gameManager;
     }
+
+
+    @Override
+    public boolean requiresSpawnCapacityValidation() {
+        return false;
+    }
+
+    @Override
+    public ModuleSetupMetadata getSetupMetadata() {
+        return new ModuleSetupMetadata() {
+
+            @Override
+            public List<ModuleSetupStep> getSetupSteps() {
+                return List.of();
+            }
+
+            @Override
+            public List<ModuleSetupCommand> getSetupCommands() {
+                return List.of();
+            }
+        };
+    }
+
 }

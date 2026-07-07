@@ -146,15 +146,15 @@ public class TNTTagGameManager {
         int spectatorsCount = context.getSpectators().size();
 
         for (Player player : actionBarTargets) {
-            String actionBarTemplate = coreConfig.getLanguage("action_bar.in_game.global");
+            String actionBarTemplate = coreConfig.getLanguage(player, "action_bar.in_game.global");
             Map<String, String> placeholders = getCustomPlaceholders(player);
-            placeholders.put("time", String.valueOf(timeLeft));
+            placeholders.put("time", formatCountdownTime(timeLeft));
             placeholders.put("alive", String.valueOf(aliveCount));
             placeholders.put("spectators", String.valueOf(spectatorsCount));
 
             if (actionBarTemplate != null) {
                 String actionBarMessage = actionBarTemplate
-                        .replace("{time}", String.valueOf(timeLeft))
+                        .replace("{time}", formatCountdownTime(timeLeft))
                         .replace("{round}", String.valueOf(runtime.getRoundNumber()))
                         .replace("{round_max}", String.valueOf(context.getMaxRounds()));
                 context.getMessagesAPI().sendActionBar(player, actionBarMessage);
@@ -163,7 +163,7 @@ public class TNTTagGameManager {
 
         for (Player viewer : context.getPlayers()) {
             Map<String, String> placeholders = getCustomPlaceholders(viewer);
-            placeholders.put("time", String.valueOf(timeLeft));
+            placeholders.put("time", formatCountdownTime(timeLeft));
             placeholders.put("alive", String.valueOf(aliveCount));
             placeholders.put("spectators", String.valueOf(spectatorsCount));
 
@@ -217,10 +217,10 @@ public class TNTTagGameManager {
             indicatorService.clearIndicator(player);
             loadoutService.clearTransitionEffects(player);
             context.getMessagesAPI().sendRaw(player,
-                    moduleConfig.getStringFrom("language.yml", "messages.detonated"));
+                    moduleConfig.getTranslation(player, "messages.detonated"));
             context.getSoundsAPI().play(player, coreConfig.getSound("sounds.in_game.dead"));
             playExplosionEffect(player);
-            context.eliminatePlayer(player, moduleConfig.getStringFrom("language.yml", "messages.eliminated"));
+            context.eliminatePlayer(player, moduleConfig.getTranslation(player, "messages.eliminated"));
             loadoutService.clearInventory(player);
             runtime.recordElimination(player.getUuid());
         }
@@ -492,11 +492,11 @@ public class TNTTagGameManager {
             placeholders.put("alive", String.valueOf(context.getAlivePlayers().size()));
             placeholders.put("spectators", String.valueOf(context.getSpectators().size()));
             placeholders.put("round", String.valueOf(roundNumber));
-            placeholders.put("time", String.valueOf(timeLeft));
+            placeholders.put("time", formatCountdownTime(timeLeft));
             placeholders.put("total_players", String.valueOf(context.getPlayers().size()));
 
             List<String> taggedNames = getTaggedPlayerNames(context);
-            String none = moduleConfig.getStringFrom("language.yml", "placeholders.none");
+            String none = moduleConfig.getTranslation(player, "placeholders.none");
             if (none == null || none.isEmpty()) {
                 none = "None";
             }
@@ -539,14 +539,14 @@ public class TNTTagGameManager {
                                           boolean tagged) {
         if (tagged) {
             context.getMessagesAPI().sendRaw(player,
-                    moduleConfig.getStringFrom("language.yml", "messages.you_have_tnt"));
+                    moduleConfig.getTranslation(player, "messages.you_have_tnt"));
             loadoutService.applyTaggedState(player);
             indicatorService.applyIndicator(player, arenaRegistry.get(context.getArenaId()));
             return;
         }
 
         context.getMessagesAPI().sendRaw(player,
-                moduleConfig.getStringFrom("language.yml", "messages.you_no_have_tnt"));
+                moduleConfig.getTranslation(player, "messages.you_no_have_tnt"));
         loadoutService.applyUntaggedState(player);
         indicatorService.clearIndicator(player);
     }
@@ -682,4 +682,10 @@ public class TNTTagGameManager {
         Rotation3f rotation = transform.getRotation();
         return new Location(player.getWorld().getName(), position.x, position.y, position.z, rotation.pitch(), rotation.yaw(), rotation.roll());
     }
+
+    private static String formatCountdownTime(int seconds) {
+        int safeSeconds = Math.max(0, seconds);
+        return String.format("%02d:%02d", safeSeconds / 60, safeSeconds % 60);
+    }
+
 }

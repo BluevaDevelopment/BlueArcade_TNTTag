@@ -1,10 +1,16 @@
-# TNT Tag Module Settings
+#  ____  _               _                      _
+# | __ )| |_   _  ___   / \   _ __ ___ __ _  __| | ___
+# |  _ \| | | | |/ _ \ / _ \ | '__/ __/ _` |/ _` |/ _ \
+# | |_) | | |_| |  __// ___ \| | | (_| (_| | (_| |  __/
+# |____/|_|\__,_|\___/_/   \_|_|  \___\__,_|\__,_|\___|
+#
+# [!] Arcade by Blueva | https://blueva.net/store/blue-arcade [!]
 
-file_version: 1
+# TNT Tag Module Settings
 # Visual representation in menus
 menus:
   vote:
-    item: Weapon_Bomb_Fire
+    item: "Weapon_Bomb_Fire"
 
 round:
   # Duration of each TNT Tag round in seconds when not overridden by the game setup.
@@ -15,7 +21,7 @@ round:
   smoke_warning:
     enabled: true
     seconds: 5
-    particle: SMOKE
+    particle: "SMOKE"
     count: 10
     offset: 0.35
 
@@ -34,8 +40,8 @@ tagging:
     enabled: true
     tick_rate: 5
     critical_seconds: 5
-    wool_primary: Weapon_Bomb_Fire
-    wool_secondary: Weapon_Bomb_Fire
+    wool_primary: "Weapon_Bomb_Fire"
+    wool_secondary: "Weapon_Bomb_Fire"
 
 # Game items (optional)
 items:

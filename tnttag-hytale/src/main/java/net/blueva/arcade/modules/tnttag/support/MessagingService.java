@@ -26,9 +26,8 @@ public class MessagingService {
     }
 
     public void sendDescription(GameContext<Player, Location, World, String, ItemStack, String, Holder, Entity> context) {
-        List<String> description = moduleConfig.getStringListFrom("language.yml", "description");
-
         for (Player player : context.getPlayers()) {
+            List<String> description = moduleConfig.getTranslationList(player, "description");
             for (String line : description) {
                 context.getMessagesAPI().sendRaw(player, line);
             }
@@ -40,11 +39,11 @@ public class MessagingService {
         for (Player player : context.getPlayers()) {
             context.getSoundsAPI().play(player, coreConfig.getSound("sounds.starting_game.countdown"));
 
-            String title = coreConfig.getLanguage("titles.starting_game.title")
+            String title = coreConfig.getLanguage(player, "titles.starting_game.title")
                     .replace("{game_display_name}", moduleInfo.getName())
                     .replace("{time}", String.valueOf(secondsLeft));
 
-            String subtitle = coreConfig.getLanguage("titles.starting_game.subtitle")
+            String subtitle = coreConfig.getLanguage(player, "titles.starting_game.subtitle")
                     .replace("{game_display_name}", moduleInfo.getName())
                     .replace("{time}", String.valueOf(secondsLeft));
 
@@ -54,10 +53,10 @@ public class MessagingService {
 
     public void sendCountdownFinish(GameContext<Player, Location, World, String, ItemStack, String, Holder, Entity> context) {
         for (Player player : context.getPlayers()) {
-            String title = coreConfig.getLanguage("titles.game_started.title")
+            String title = coreConfig.getLanguage(player, "titles.game_started.title")
                     .replace("{game_display_name}", moduleInfo.getName());
 
-            String subtitle = coreConfig.getLanguage("titles.game_started.subtitle")
+            String subtitle = coreConfig.getLanguage(player, "titles.game_started.subtitle")
                     .replace("{game_display_name}", moduleInfo.getName());
 
             context.getTitlesAPI().sendRaw(player, title, subtitle, 0, 20, 20);
@@ -71,7 +70,7 @@ public class MessagingService {
         if (playerName == null || playerName.isBlank()) {
             playerName = "Unknown";
         }
-        String broadcast = moduleConfig.getStringFrom("language.yml", "messages.player_has_the_tnt")
+        String broadcast = moduleConfig.getTranslation(newHolder, "messages.player_has_the_tnt")
                 .replace("{player}", playerName);
         for (Player player : context.getPlayers()) {
             context.getMessagesAPI().sendRaw(player, broadcast);
@@ -82,8 +81,14 @@ public class MessagingService {
                                  int round) {
         for (Player player : context.getPlayers()) {
             context.getMessagesAPI().sendRaw(player,
-                    moduleConfig.getStringFrom("language.yml", "messages.new_round")
+                    moduleConfig.getTranslation(player, "messages.new_round")
                             .replace("{round}", String.valueOf(round)));
         }
     }
+
+    private static String formatCountdownTime(int seconds) {
+        int safeSeconds = Math.max(0, seconds);
+        return String.format("%02d:%02d", safeSeconds / 60, safeSeconds % 60);
+    }
+
 }
