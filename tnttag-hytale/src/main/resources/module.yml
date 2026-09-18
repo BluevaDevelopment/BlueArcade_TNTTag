@@ -2,7 +2,7 @@ name: TNT Tag
 id: tnt_tag
 version: ${revision}
 type: MINIGAME
-api-version: 3.4
+api-version: 3.5
 main: net.blueva.arcade.modules.tnttag.TNTTagModule
 
 authors:
